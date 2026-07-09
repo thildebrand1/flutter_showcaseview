@@ -246,6 +246,11 @@ class Showcase extends StatefulWidget {
 
   final bool showFloatingDismissButton;
   final EdgeInsets floatingDismissButtonPadding;
+
+  /// Size of the floating dismiss button icon.
+  ///
+  /// Defaults to 32 logical pixels.
+  final double floatingDismissButtonIconSize;
   final VoidCallback? onDismissCallback;
 
   const Showcase(
@@ -294,6 +299,7 @@ class Showcase extends StatefulWidget {
       this.onBarrierClick,
       this.showFloatingDismissButton = true,
       this.floatingDismissButtonPadding = const EdgeInsets.all(30),
+      this.floatingDismissButtonIconSize = 32.0,
       this.onDismissCallback})
       : height = null,
         width = null,
@@ -334,6 +340,7 @@ class Showcase extends StatefulWidget {
       this.onBarrierClick,
       this.showFloatingDismissButton = true,
       this.floatingDismissButtonPadding = const EdgeInsets.all(30),
+      this.floatingDismissButtonIconSize = 32.0,
       this.onDismissCallback})
       : showArrow = false,
         onToolTipClick = null,
@@ -603,8 +610,9 @@ class _ShowcaseState extends State<Showcase> {
           child: Container(
               // make sure that we're not in the safe area
               padding: widget.floatingDismissButtonPadding,
-              child:
-                  Icon(Icons.cancel, color: widget.tooltipBackgroundColor))));
+              child: Icon(Icons.cancel,
+                  color: widget.tooltipBackgroundColor,
+                  size: widget.floatingDismissButtonIconSize))));
 }
 
 class _TargetWidget extends StatelessWidget {
