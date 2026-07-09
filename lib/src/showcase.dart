@@ -247,10 +247,10 @@ class Showcase extends StatefulWidget {
   final bool showFloatingDismissButton;
   final EdgeInsets floatingDismissButtonPadding;
 
-  /// Size of the floating dismiss button icon.
+  /// Color of the floating dismiss button icon.
   ///
-  /// Defaults to 32 logical pixels.
-  final double floatingDismissButtonIconSize;
+  /// Defaults to [Colors.black].
+  final Color floatingDismissButtonIconColor;
   final VoidCallback? onDismissCallback;
 
   const Showcase(
@@ -299,7 +299,7 @@ class Showcase extends StatefulWidget {
       this.onBarrierClick,
       this.showFloatingDismissButton = true,
       this.floatingDismissButtonPadding = const EdgeInsets.all(30),
-      this.floatingDismissButtonIconSize = 32.0,
+      this.floatingDismissButtonIconColor = Colors.black,
       this.onDismissCallback})
       : height = null,
         width = null,
@@ -340,7 +340,7 @@ class Showcase extends StatefulWidget {
       this.onBarrierClick,
       this.showFloatingDismissButton = true,
       this.floatingDismissButtonPadding = const EdgeInsets.all(30),
-      this.floatingDismissButtonIconSize = 32.0,
+      this.floatingDismissButtonIconColor = Colors.black,
       this.onDismissCallback})
       : showArrow = false,
         onToolTipClick = null,
@@ -602,17 +602,25 @@ class _ShowcaseState extends State<Showcase> {
   Widget _getFloatingExitButton() => Positioned(
       top: 0,
       right: 0,
-      child: GestureDetector(
-          onTap: () {
-            ShowCaseWidget.of(context).dismiss();
-            widget.onDismissCallback?.call();
-          },
-          child: Container(
-              // make sure that we're not in the safe area
-              padding: widget.floatingDismissButtonPadding,
-              child: Icon(Icons.cancel,
-                  color: widget.tooltipBackgroundColor,
-                  size: widget.floatingDismissButtonIconSize))));
+      child: Padding(
+        padding: widget.floatingDismissButtonPadding,
+        child: ClipOval(
+          child: Material(
+            color: widget.tooltipBackgroundColor,
+            child: InkWell(
+                onTap: () {
+                  ShowCaseWidget.of(context).dismiss();
+                  widget.onDismissCallback?.call();
+                },
+                child: SizedBox(
+                  width: 32,
+                  height: 32,
+                  child: Icon(Icons.clear_rounded,
+                      color: widget.floatingDismissButtonIconColor),
+                )),
+          ),
+        ),
+      ));
 }
 
 class _TargetWidget extends StatelessWidget {
